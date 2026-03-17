@@ -1,0 +1,26 @@
+name: "TEST WORKFLOW"
+on:
+  workflow_dispatch:
+    inputs:
+      component-name:
+        description: "Component name"
+        type: choice
+        required: false
+        default: terraform-oci-component-storage-manager
+        options:
+          - terraform-oci-component-load-balancer
+          - terraform-oci-component-service-autodiscovery-v2
+          - terraform-oci-component-storage-manager
+          - terraform-oci-component-tpam
+          - terraform-oci-component-user
+
+jobs:
+  Explore-GitHub-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "🎉 The job was triggered by a ${{ github.event_name }} event."
+      - name: Show workflow_dispatch inputs
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          echo "Dispatch inputs:"
+          echo '${{ toJson(github.event.inputs) }}'
